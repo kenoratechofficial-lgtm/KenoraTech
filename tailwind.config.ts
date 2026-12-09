@@ -45,7 +45,7 @@ const config: Config = {
         }
       },
       fontFamily: {
-        sans: ["var(--font-inter)", ...fontFamily.sans]
+        sans: ["Inter", ...fontFamily.sans]
       },
       boxShadow: {
         "soft-lg": "0 24px 70px -35px rgb(6 24 44 / 0.35)",

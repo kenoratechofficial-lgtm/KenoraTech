@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { FaqSection } from "@/components/sections/faq-section";
 import { PageHero } from "@/components/page-hero";
 import { faqs } from "@/lib/content";
+import { toJsonLd } from "@/lib/leadership";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Answers to common questions about KenoraTech website projects, timelines, content, maintenance and custom web applications.",
+  description: "Answers about KenoraTech services, projects and leadership, including Founder and CEO Raj R. Patel.",
   alternates: { canonical: "/faq" }
 };
 
@@ -18,7 +19,7 @@ export default function FaqPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqSchema) }} />
       <PageHero
         eyebrow="FAQ"
         title="Quick answers before we start building."

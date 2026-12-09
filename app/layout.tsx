@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/app-shell";
 import { ThemeProvider } from "@/components/theme-provider";
-
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+import { ORGANIZATION_ID, PERSON_ID, SITE_URL, WEBSITE_ID, toJsonLd } from "@/lib/leadership";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kenoratech.com"),
+  metadataBase: new URL(`${SITE_URL}/`),
   title: { default: "KenoraTech | Websites, Apps & UI/UX", template: "%s | KenoraTech" },
   description: "KenoraTech builds high-performance websites, web applications, e-commerce experiences, UI/UX systems, and digital products for growing businesses.",
   applicationName: "KenoraTech",
@@ -18,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "KenoraTech | Websites, Apps & UI/UX",
     description: "KenoraTech builds high-performance websites, web applications, e-commerce experiences, UI/UX systems, and digital products for growing businesses.",
-    url: "https://kenoratech.com",
+    url: `${SITE_URL}/`,
     siteName: "KenoraTech",
     locale: "en_IN",
     type: "website",
@@ -30,9 +28,25 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const structuredData = [
-    { "@context": "https://schema.org", "@type": "Organization", "@id": "https://kenoratech.com/#organization", name: "KenoraTech", url: "https://kenoratech.com", logo: "https://kenoratech.com/kenora-tech-logo.png", email: "kenoratech.in@gmail.com", telephone: "+91-7383530982", description: "KenoraTech builds high-performance websites, web applications, UI/UX systems, e-commerce experiences, and digital products." },
-    { "@context": "https://schema.org", "@type": "WebSite", "@id": "https://kenoratech.com/#website", name: "KenoraTech", url: "https://kenoratech.com", publisher: { "@id": "https://kenoratech.com/#organization" }, inLanguage: "en-IN" }
-  ];
-  return <html lang="en" suppressHydrationWarning><body className={`${inter.variable} font-sans antialiased`} suppressHydrationWarning><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><ThemeProvider attribute="class" defaultTheme="system" enableSystem><AppShell>{children}</AppShell></ThemeProvider></body></html>;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": ORGANIZATION_ID,
+        name: "KenoraTech",
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/kenora-tech-logo.png`,
+        email: "kenoratech.in@gmail.com",
+        telephone: "+91-7383530982",
+        legalForm: "Sole Proprietorship",
+        description: "KenoraTech is an independent technology business building software, web and mobile applications, AI initiatives, business automation and digital products.",
+        address: { "@type": "PostalAddress", addressLocality: "Valsad", addressRegion: "Gujarat", addressCountry: "IN" },
+        founder: { "@id": PERSON_ID },
+        employee: { "@id": PERSON_ID }
+      },
+      { "@type": "WebSite", "@id": WEBSITE_ID, name: "KenoraTech", url: `${SITE_URL}/`, publisher: { "@id": ORGANIZATION_ID }, inLanguage: "en-IN" }
+    ]
+  };
+  return <html lang="en" suppressHydrationWarning><body className="font-sans antialiased" suppressHydrationWarning><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }} /><ThemeProvider attribute="class" defaultTheme="system" enableSystem><AppShell>{children}</AppShell></ThemeProvider></body></html>;
 }

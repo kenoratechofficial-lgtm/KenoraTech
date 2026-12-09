@@ -8,6 +8,7 @@ import {
   CalendarDays,
   CircleUserRound,
   ClipboardList,
+  Crown,
   BriefcaseBusiness,
   FolderKanban,
   Home,
@@ -29,6 +30,7 @@ const menuItems = [
   { label: "Applications", href: "/admin/applications", icon: ClipboardList },
   { label: "Services", href: "/admin/services", icon: Sparkles },
   { label: "Team Members", href: "/admin/team", icon: Users },
+  { label: "Leadership Management", href: "/admin/leadership", icon: Crown },
   { label: "Testimonials", href: "/admin/testimonials", icon: Star },
   { label: "Pricing Plans", href: "/admin/pricing", icon: BadgeDollarSign },
   { label: "Admin Profile", href: "/admin/profile", icon: CircleUserRound }

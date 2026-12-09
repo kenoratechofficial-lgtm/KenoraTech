@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { readPublicLeadershipProfile, SITE_URL } from "@/lib/leadership";
 
-const siteUrl = "https://kenoratech.com";
+export const dynamic = "force-dynamic";
 
 const pages: Array<{ path: string; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; priority: number }> = [
   { path: "", changeFrequency: "weekly", priority: 1 },
@@ -19,9 +20,12 @@ const pages: Array<{ path: string; changeFrequency: MetadataRoute.Sitemap[number
   { path: "/copyright-notice", changeFrequency: "yearly", priority: 0.2 }
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return pages.map(({ path, changeFrequency, priority }) => ({
-    url: `${siteUrl}${path}`,
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const routes = [...pages];
+  const profile = await readPublicLeadershipProfile();
+  if (profile) routes.splice(4, 0, { path: "/leadership/raj-patel", changeFrequency: "monthly", priority: 0.7 });
+  return routes.map(({ path, changeFrequency, priority }) => ({
+    url: `${SITE_URL}${path}`,
     changeFrequency,
     priority
   }));

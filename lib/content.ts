@@ -90,6 +90,22 @@ export const testimonials = [
 
 export const faqs = [
   {
+    question: "Who is the Founder and CEO of KenoraTech?",
+    answer: "Raj R. Patel is the Founder and Chief Executive Officer of KenoraTech, an independent technology business based in Valsad, Gujarat, India."
+  },
+  {
+    question: "Who owns KenoraTech?",
+    answer: "KenoraTech is a sole proprietorship owned and operated by Raj R. Patel, its Founder and CEO."
+  },
+  {
+    question: "Where is KenoraTech based?",
+    answer: "KenoraTech is based in Valsad, Gujarat, India."
+  },
+  {
+    question: "What does KenoraTech specialize in?",
+    answer: "KenoraTech specializes in software development, web development, mobile applications, artificial intelligence, business automation and digital solutions."
+  },
+  {
     question: "How long does a website project take?",
     answer: "Starter sites can launch in 5-7 business days after content approval. Business and custom builds are scoped around complexity, usually 2-6 weeks."
   },

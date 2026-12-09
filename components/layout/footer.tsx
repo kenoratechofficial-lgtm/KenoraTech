@@ -62,6 +62,7 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
+            <Link href="/leadership/raj-patel" className="text-sm text-white/70 hover:text-white">Founder &amp; CEO</Link>
           </div>
         </div>
         <div>

@@ -4,8 +4,12 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Diamond, Eye, Target } from "lucide-react";
 import { CtaSection } from "@/components/sections/cta-section";
 import { TeamSection } from "@/components/sections/team-section";
+import { LeadershipFeature } from "@/components/executive-profile";
 import { values } from "@/lib/content";
 import aboutImage from "@/assets/about.png";
+import { ORGANIZATION_ID, PERSON_ID, SITE_URL, WEBSITE_ID, personStructuredData, readPublicLeadershipProfile, toJsonLd } from "@/lib/leadership";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "About",
@@ -33,9 +37,19 @@ const aboutValues = [
   "Collaboration and teamwork"
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const leader = await readPublicLeadershipProfile();
+  const aboutSchema = leader ? {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "AboutPage", "@id": `${SITE_URL}/about#aboutpage`, url: `${SITE_URL}/about`, name: "About KenoraTech", isPartOf: { "@id": WEBSITE_ID }, about: { "@id": ORGANIZATION_ID }, mainEntity: { "@id": PERSON_ID }, breadcrumb: { "@id": `${SITE_URL}/about#breadcrumb` } },
+      personStructuredData(leader),
+      { "@type": "BreadcrumbList", "@id": `${SITE_URL}/about#breadcrumb`, itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "About", item: `${SITE_URL}/about` }] }
+    ]
+  } : null;
   return (
     <>
+      {aboutSchema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(aboutSchema) }} /> : null}
       <div className="bg-[#030711] text-white">
         <section className="container grid min-h-[520px] items-center gap-10 py-12 lg:grid-cols-[0.86fr_1.42fr] lg:py-14">
           <div className="max-w-xl">
@@ -151,6 +165,7 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+      {leader ? <LeadershipFeature profile={leader} /> : null}
       <TeamSection />
       <CtaSection />
     </>

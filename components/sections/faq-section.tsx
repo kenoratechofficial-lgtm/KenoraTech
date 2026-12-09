@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
 import { faqs } from "@/lib/content";
 
@@ -19,7 +20,9 @@ export function FaqSection() {
                   <span className="text-primary transition group-open:rotate-45">+</span>
                 </span>
               </summary>
-              <p className="mt-4 leading-7 text-muted-foreground">{faq.answer}</p>
+              <p className="mt-4 leading-7 text-muted-foreground">
+                {faq.answer.includes("Raj R. Patel") ? <>{faq.answer.slice(0, faq.answer.indexOf("Raj R. Patel"))}<Link href="/leadership/raj-patel" className="font-medium text-primary underline-offset-4 hover:underline">Raj R. Patel</Link>{faq.answer.slice(faq.answer.indexOf("Raj R. Patel") + "Raj R. Patel".length)}</> : faq.answer}
+              </p>
             </details>
           ))}
         </div>
