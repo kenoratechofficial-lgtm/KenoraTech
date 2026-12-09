@@ -1,3 +1,4 @@
+import "server-only";
 import { getMongoDb } from "@/lib/mongodb";
 
 export async function subscribeToMaintenanceNotifications(email: string) {

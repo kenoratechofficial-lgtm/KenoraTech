@@ -1,3 +1,4 @@
+import "server-only";
 import crypto from "node:crypto";
 import { ObjectId } from "mongodb";
 import { getMongoDb } from "@/lib/mongodb";

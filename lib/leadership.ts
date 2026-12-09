@@ -1,3 +1,4 @@
+import "server-only";
 import type { Document } from "mongodb";
 import { DatabaseConnectionError, getMongoDb } from "@/lib/mongodb";
 

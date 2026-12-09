@@ -1,3 +1,4 @@
+import "server-only";
 import { ObjectId, type Document } from "mongodb";
 import { getMongoDb } from "@/lib/mongodb";
 

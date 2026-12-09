@@ -1,3 +1,4 @@
+import "server-only";
 import { getMongoDb } from "@/lib/mongodb";
 export { trafficSources, type TrafficSource, classifySource } from "@/lib/traffic-source";
 
