@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ImagePlus, RotateCcw, Save, Trash2, Upload } from "lucide-react";
 import type { LeadershipProfile } from "@/lib/leadership";
+import { leadershipPortraitUrl } from "@/lib/leadership-media";
 const profileImageUrl = (id: string) => id ? `/api/leadership-image/${encodeURIComponent(id)}` : "";
 
 type ImageKind = "portrait" | "cover" | "signature";
@@ -30,7 +31,7 @@ export function LeadershipManager() {
 
   const token = useCallback(() => window.localStorage.getItem("kenora-admin-token") || "", []);
   const imageUrls = useMemo(() => ({
-    portrait: previews.portrait || (profile.profileImageId ? profileImageUrl(profile.profileImageId) : ""),
+    portrait: previews.portrait || leadershipPortraitUrl(profile.profileImageId),
     cover: previews.cover || (profile.coverImageId ? profileImageUrl(profile.coverImageId) : ""),
     signature: previews.signature || (profile.signatureImageId ? profileImageUrl(profile.signatureImageId) : "")
   }), [previews, profile.profileImageId, profile.coverImageId, profile.signatureImageId]);
@@ -131,7 +132,7 @@ export function LeadershipManager() {
       {loading ? <div className="rounded-2xl border border-white/[0.08] bg-[#0D1323]/78 p-7 text-sm text-white/55">Loading leadership profile…</div> : (
         <form onSubmit={(event) => void save(event)} className="grid gap-6">
           <section className="grid gap-5 rounded-3xl border border-white/[0.08] bg-[#0D1323]/78 p-5 sm:p-7">
-            <div><h2 className="text-lg font-bold text-white">Executive identity</h2><p className="mt-1 text-xs text-white/45">The portrait is optional. Without one, the site shows an initials based profile treatment.</p></div>
+            <div><h2 className="text-lg font-bold text-white">Executive identity</h2><p className="mt-1 text-xs text-white/45">Raj&apos;s supplied portrait appears by default. Upload another photograph here to replace it.</p></div>
             <div className="grid gap-4 md:grid-cols-2"><label className="grid gap-2 text-sm font-medium text-white/75">Full name<input value={profile.name} onChange={(event) => update("name", event.target.value)} maxLength={160} required className={inputClass} /></label><label className="grid gap-2 text-sm font-medium text-white/75">Public designation<input value={profile.designation} onChange={(event) => update("designation", event.target.value)} maxLength={160} required className={inputClass} /></label></div>
             <div className="grid gap-4 lg:grid-cols-2">{imageField("portrait", "Profile photograph", "Displayed in the About and executive profile pages.")}{imageField("cover", "Cover photograph", "Optional background accent for the executive profile hero.")}</div>
             {textArea("Professional biography", "biography", 8)}

@@ -5,24 +5,14 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Github, Linkedin, MoveUpRight, Quote } from "lucide-react";
 import type { LeadershipProfile } from "@/lib/leadership";
+import { leadershipPortraitUrl } from "@/lib/leadership-media";
 
 const profileImageUrl = (id: string) => id ? `/api/leadership-image/${encodeURIComponent(id)}` : "";
-
-function InitialsPortrait({ large = false }: { large?: boolean }) {
-  return (
-    <div className="relative grid h-full w-full place-items-center overflow-hidden bg-[radial-gradient(ellipse_at_25%_18%,rgba(64,185,255,.3),transparent_45%),radial-gradient(ellipse_at_80%_78%,rgba(137,76,255,.32),transparent_42%),linear-gradient(145deg,#111a2b,#080d19_62%,#10192c)]">
-      <div className="absolute inset-4 rounded-[1.35rem] border border-white/[0.08]" aria-hidden="true" />
-      <div className="absolute inset-x-8 bottom-8 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent" aria-hidden="true" />
-      <span className={`relative font-semibold tracking-[-0.08em] text-white/90 ${large ? "text-[9rem] sm:text-[12rem]" : "text-7xl"}`} aria-label="Raj R. Patel initials">RP</span>
-      <span className="absolute bottom-12 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-white/50">KenoraTech Leadership</span>
-    </div>
-  );
-}
 
 export function ExecutivePortrait({ profile, className = "", large = false }: { profile: LeadershipProfile; className?: string; large?: boolean }) {
   return (
     <div className={`relative overflow-hidden ${className}`}>
-      {profile.profileImageId ? <Image src={profileImageUrl(profile.profileImageId)} alt={`${profile.name}, ${profile.designation} of KenoraTech`} fill priority={large} sizes={large ? "(max-width: 1024px) 100vw, 36rem" : "(max-width: 768px) 90vw, 33rem"} className="object-cover object-center" /> : <InitialsPortrait large={large} />}
+      <Image src={leadershipPortraitUrl(profile.profileImageId)} alt={`${profile.name}, ${profile.designation} of KenoraTech`} fill priority={large} sizes={large ? "(max-width: 1024px) 100vw, 36rem" : "(max-width: 768px) 90vw, 33rem"} className="object-cover object-center" />
     </div>
   );
 }

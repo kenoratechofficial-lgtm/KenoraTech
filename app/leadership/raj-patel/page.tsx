@@ -5,13 +5,14 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Building2, Check, ChevronRight, Cpu, Github, Linkedin, MapPin, Target } from "lucide-react";
 import { ExecutivePortrait, LeadershipMessage } from "@/components/executive-profile";
 import { LEADERSHIP_PATH, ORGANIZATION_ID, PERSON_ID, SITE_URL, WEBSITE_ID, personStructuredData, profileImageUrl, readPublicLeadershipProfile, toJsonLd } from "@/lib/leadership";
+import { leadershipPortraitUrl } from "@/lib/leadership-media";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await readPublicLeadershipProfile();
   if (!profile) return { title: "Executive Profile", robots: { index: false, follow: false } };
-  const image = profile.profileImageId ? `${SITE_URL}${profileImageUrl(profile.profileImageId)}` : `${SITE_URL}/kenora-tech-logo.png`;
+  const image = `${SITE_URL}${leadershipPortraitUrl(profile.profileImageId)}`;
   return {
     title: { absolute: profile.seoTitle }, description: profile.seoDescription,
     alternates: { canonical: LEADERSHIP_PATH },

@@ -1,6 +1,7 @@
 import "server-only";
 import type { Document } from "mongodb";
 import { DatabaseConnectionError, getMongoDb } from "@/lib/mongodb";
+import { leadershipPortraitUrl } from "@/lib/leadership-media";
 
 export const SITE_URL = "https://www.kenoratech.com";
 export const LEADERSHIP_PATH = "/leadership/raj-patel";
@@ -167,7 +168,7 @@ export function personStructuredData(profile: LeadershipProfile) {
       addressCountry: "IN"
     },
     knowsAbout: profile.technologyExpertise,
-    ...(profile.profileImageId ? { image: `${SITE_URL}${profileImageUrl(profile.profileImageId)}` } : {}),
+    image: `${SITE_URL}${leadershipPortraitUrl(profile.profileImageId)}`,
     ...(sameAs.length ? { sameAs } : {})
   };
 }
