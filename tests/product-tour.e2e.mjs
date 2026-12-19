@@ -8,6 +8,59 @@ import { productTourFixture } from "./product-tour-fixture.mjs";
 const adminRoute = "/api/admin/product-tours";
 const tourPath = "/portfolio/tours/kenora-track-test";
 
+test("Portfolio Product Tour action stays beside Learn More on desktop and mobile", { timeout: 120_000 }, async t => {
+  const { browser, origin, adminToken, image } = await productTourFixture(t);
+  const admin = await browser.newPage();
+  const visitor = await browser.newPage();
+  const auth = { Authorization: `Bearer ${adminToken}` };
+  const projectResponse = await admin.request.post(origin + "/api/portfolio", {
+    headers: auth,
+    data: {
+      title: "Alignment Test Project", category: "App", description: "A project for testing portfolio actions.",
+      result: "Responsive project actions", tags: ["test"], status: "published", projectType: "app",
+      androidUrl: "https://example.test/android", websiteUrl: "https://example.test/project"
+    }
+  });
+  assert.equal(projectResponse.status(), 201, await projectResponse.text());
+  const projectId = (await projectResponse.json()).project.id;
+  const uploadResponse = await admin.request.post(`${origin}${adminRoute}/${projectId}/screenshots`, {
+    headers: auth, multipart: { image: await image("portfolio-tour-button.png") }
+  });
+  assert.equal(uploadResponse.status(), 200, await uploadResponse.text());
+  const { imageId } = await uploadResponse.json();
+  const saveResponse = await admin.request.put(`${origin}${adminRoute}/${projectId}`, {
+    headers: auth,
+    data: {
+      revision: "", status: "published", shortDescription: "A responsive test product.",
+      description: "A test product used to verify the Portfolio card action layout.",
+      platforms: ["website"], isGame: false, coverId: imageId,
+      screenshots: [{ imageId, platform: "website", title: "Project overview", description: "Project screenshot.", alt: "Project overview screenshot" }],
+      steps: [{ title: "Open the product", description: "Review the product overview." }],
+      features: ["Responsive layout"], useCases: ["Portfolio layout verification"],
+      seoTitle: "Alignment test", seoDescription: "A responsive Portfolio action layout test."
+    }
+  });
+  assert.equal(saveResponse.status(), 200, await saveResponse.text());
+
+  await visitor.goto(origin + "/portfolio");
+  const projects = visitor.getByRole("region", { name: "Projects", exact: true });
+  const card = projects.locator("article").filter({ has: visitor.getByRole("heading", { name: "Alignment Test Project", exact: true }) });
+  const learnMore = card.getByRole("button", { name: /Learn more/ });
+  const tour = card.getByRole("link", { name: "View Product Tour", exact: true });
+  assert.equal(await tour.getAttribute("href"), "/portfolio/tours/alignment-test-project");
+
+  for (const width of [1440, 820, 390]) {
+    await visitor.setViewportSize({ width, height: 900 });
+    const noOverflow = await visitor.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+    assert.equal(noOverflow, true, `${width}px Portfolio`);
+    const learnMoreBox = await learnMore.boundingBox();
+    const tourBox = await tour.boundingBox();
+    assert.ok(learnMoreBox && tourBox, `${width}px actions are visible`);
+    assert.ok(tourBox.x >= learnMoreBox.x + learnMoreBox.width, `${width}px Product Tour is to the right of Learn More`);
+    assert.ok(Math.abs((tourBox.y + tourBox.height / 2) - (learnMoreBox.y + learnMoreBox.height / 2)) <= 2, `${width}px actions share a row`);
+  }
+});
+
 test("Product Tour works against the production build and MongoDB", { timeout: 240_000 }, async t => {
   const { browser, db, origin, adminToken, image, stopDatabase } = await productTourFixture(t);
   const admin = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
@@ -231,6 +284,13 @@ test("Product Tour works against the production build and MongoDB", { timeout: 2
       await visitor.setViewportSize({ width, height: 900 });
       const noOverflow = await visitor.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
       assert.equal(noOverflow, true, `${width}px portfolio`);
+      const actions = projectCard(baseProject.title);
+      const learnMoreBox = await actions.getByRole("button", { name: /Learn more/ }).boundingBox();
+      const tourBox = await actions.getByRole("link", { name: /View Product Tour/ }).boundingBox();
+      const tourIsBesideLearnMore = learnMoreBox !== null && tourBox !== null &&
+        tourBox.x >= learnMoreBox.x + learnMoreBox.width &&
+        Math.abs((tourBox.y + tourBox.height / 2) - (learnMoreBox.y + learnMoreBox.height / 2)) <= 2;
+      assert.equal(tourIsBesideLearnMore, true, `${width}px tour button beside Learn More`);
     }
 
     const toggle = visitor.getByRole("button", { name: "Toggle menu" });
