@@ -14,9 +14,11 @@ client/
     data/                   Frontend view models
     lib/                    UI helpers and presentation content
   next.config.ts
+  package.json              Next.js workspace and its runtime dependencies
   postcss.config.mjs
   tailwind.config.ts
   tsconfig.json
+  vercel.json               Vercel framework and build settings
 server/
   secrets/                  Environment template and ignored local credentials
   src/
@@ -46,7 +48,7 @@ Next.js discovers routes in `client/src/app/`. API adapters in `client/src/app/a
 
 Server Components in `client/src/` can call backend services during server rendering. Components with a `"use client"` directive use HTTP requests and shared types. Credentials and database access stay in backend modules.
 
-The root `package.json` and lockfile manage dependencies for both folders. The start script runs the client Next.js project and its backend routes in one Node.js process. The generated build is stored in `client/.next/`.
+The repository uses an npm workspace for the Next.js application and one lockfile at the repository root. The root scripts load local credentials and run the application from `client/`. The generated build is stored in `client/.next/`.
 
 ## Commands
 
@@ -72,5 +74,5 @@ The template lists the variables currently read by the project: MongoDB, admin a
 
 Production deployments should set secrets in the hosting provider's encrypted environment-variable settings. Keep `server/secrets/.env.local` local. The Next scripts accept provider-supplied environment variables.
 
-Deploy the repository with `client/`, `server/`, and `shared/` available at build time. Next.js uses the repository root when tracing the backend dependencies for deployment. Run `npm run build` and `npm start` from the repository root. The build output is `client/.next/`.
+Vercel uses `client/` as the application root and includes `server/` and `shared/` in the build. It runs the workspace's `npm run build` and collects `.next/` relative to that root. Next.js traces backend dependencies from the repository root. For local development or a Node.js host, run `npm run build` and `npm start` from the repository root. See [deployment settings](../DEPLOYMENT.md#vercel).
 

@@ -9,6 +9,11 @@ const nextCli = resolve(projectRoot, "node_modules/next/dist/bin/next");
 const [command, ...options] = process.argv.slice(2);
 const args = [];
 
+if (command === "build" && process.env.VERCEL === "1") {
+  console.error("Set the Vercel Root Directory to client and run its npm build script. The repository-root build writes to client/.next.");
+  process.exit(1);
+}
+
 if (existsSync(secretFile)) args.push(`--env-file=${secretFile}`);
 args.push(nextCli, command, resolve(projectRoot, "client"), ...options);
 

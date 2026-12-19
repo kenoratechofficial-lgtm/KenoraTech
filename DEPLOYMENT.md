@@ -21,7 +21,21 @@ ADMIN_TOKEN=use-a-long-random-secret
 
 ## Vercel
 
-Use `client` as the project Root Directory with the Next.js framework preset. Enable access to files outside the Root Directory so the build includes `server/` and `shared/`. Set the Install Command to `cd .. && npm ci` and the Build Command to `cd .. && npm run build`. The output directory is `.next` relative to `client/`. These options are described in [Vercel's build configuration guide](https://vercel.com/docs/builds/configure-a-build#root-directory).
+In **Project Settings → Build and Deployment**, use these settings.
+
+| Setting | Value |
+| --- | --- |
+| Root Directory | `client` |
+| Include source files outside of the Root Directory | Enabled |
+| Framework Preset | Next.js |
+| Install Command | `npm ci --include=dev --include-workspace-root` |
+| Build Command | `npm run build` |
+| Output Directory | `.next`, relative to the `client` root |
+| Node.js Version | 26.x |
+
+Clear old build and output overrides. The checked-in `client/vercel.json` supplies the framework, install command, build command and output directory. The install uses the root lockfile and includes the root lint tooling. Keep **Skip deployment** disabled if Vercel offers it under Root Directory because changes in `server/` and `shared/` also need to trigger a build. See [Vercel's build settings](https://vercel.com/docs/builds/configure-a-build#root-directory) and [monorepo guide](https://vercel.com/docs/monorepos).
+
+For `NEXT_NO_ROUTES_MANIFEST`, confirm that the deployment uses the `client` project root and the workspace build command. Next.js generates `client/.next/routes-manifest.json` relative to the repository. The artifact collector resolves `.next/routes-manifest.json` relative to the configured project root. An empty Root Directory points collection at the wrong location.
 
 Set these in **Project Settings > Environment Variables**:
 
@@ -29,7 +43,7 @@ Set these in **Project Settings > Environment Variables**:
 - `MONGODB_DB`
 - `ADMIN_TOKEN`
 
-Then redeploy the project. The portfolio admin is available at `/admin`.
+Deploy a commit that includes the workspace and Vercel configuration. On the first deployment after changing the root, disable reuse of the existing build cache if the dashboard offers that option. Keep the existing production environment variable values. The portfolio admin is available at `/admin`.
 
 ## Render
 

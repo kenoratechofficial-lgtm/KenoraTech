@@ -1,4 +1,4 @@
-import { dirname } from "path";
+import { dirname, resolve } from "path";
 import { fileURLToPath } from "url";
 import { FlatCompat } from "@eslint/eslintrc";
 
@@ -14,7 +14,7 @@ const eslintConfig = [
     ignores: ["**/.next/**", "**/.next-build/**", "**/node_modules/**", "**/next-env.d.ts"]
   },
   ...compat.extends("next/core-web-vitals"),
-  { settings: { next: { rootDir: "./client/" } } },
+  { settings: { next: { rootDir: resolve(__dirname, "client") } } },
   {
     files: ["server/src/**/*.ts", "shared/**/*.ts"],
     rules: {
