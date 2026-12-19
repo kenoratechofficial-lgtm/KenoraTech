@@ -1,27 +1,76 @@
-# Project Structure and Secret Configuration
+# Frontend, Backend and Shared Code
 
-## Client and server boundaries
+## Source layout
 
-This project stays as one Next.js App Router application. Next.js owns the route tree, so page and API route files remain under `app/`; API handlers are the server boundary and pages/components are server-rendered by default.
+The frontend lives in `client/`, the backend lives in `server/`, and common types and browser-safe helpers live in `shared/`. Next.js serves the pages and HTTP endpoints together. Install dependencies and run commands from the repository root.
 
-- `app/` — routes, metadata, server-rendered pages and `app/api/**` server handlers.
-- `components/` — reusable UI. Components with a `"use client"` directive run in the browser; other components are Server Components unless they are imported by a Client Component.
-- `lib/` — business/data services. Database, authentication, mail, media storage and leadership modules are server-only. Shared presentation data and utilities remain importable by UI code.
-- `data/` — admin view models and static configuration.
-- `assets/` and `public/` — bundled and publicly served static media.
-- `secrets/` — local-only environment files; this directory must never contain files with live values that are tracked by Git.
+```text
+client/
+  public/                   Logos, favicons and public images
+  src/
+    app/                    Pages, layouts, metadata and Next.js route adapters
+    assets/                 Bundled images
+    components/             Public and admin components
+    data/                   Frontend view models
+    lib/                    UI helpers and presentation content
+  next.config.ts
+  postcss.config.mjs
+  tailwind.config.ts
+  tsconfig.json
+server/
+  secrets/                  Environment template and ignored local credentials
+  src/
+    config/                 Database connection configuration
+    media/                  Image validation, optimization and storage
+    middleware/             Admin authorization
+    models/                 Database document types
+    routes/                 HTTP request handlers
+    services/               Portfolio, careers, appointments, mail and other domain logic
+    types/                  Server declaration files
+    validators/             Request validation
+shared/
+  types/                    Shared API data types
+  appointments.ts           Appointment types and allowed values
+  leadership-media.ts       Browser-safe portrait URL helpers
+  product-tour.ts           Tour types, platform values and image URL helpers
+  traffic-source.ts         Shared traffic attribution
+scripts/                    Development, build and asset scripts
+tests/                      Browser and database integration tests
+```
 
-This keeps browser code and credentials in distinct boundaries while retaining the existing Next.js routes and deployment model. Do not use a `NEXT_PUBLIC_` prefix for secrets; Next.js makes those variables available to browser bundles.
+The `@/` alias resolves to `client/src/`, `@server/` resolves to `server/src/`, and `@shared/` resolves to `shared/`. Backend modules use the `server-only` guard. ESLint prevents backend and shared modules from depending on frontend modules.
+
+## Routing and runtime
+
+Next.js discovers routes in `client/src/app/`. API adapters in `client/src/app/api/` export the request handlers from `server/src/routes/api/`. The Product Tour image route delegates to `server/src/routes/product-tour/media/`. Route configuration stays in the adapters for Next.js to analyze at build time.
+
+Server Components in `client/src/` can call backend services during server rendering. Components with a `"use client"` directive use HTTP requests and shared types. Credentials and database access stay in backend modules.
+
+The root `package.json` and lockfile manage dependencies for both folders. The start script runs the client Next.js project and its backend routes in one Node.js process. The generated build is stored in `client/.next/`.
+
+## Commands
+
+```sh
+npm ci
+npm run dev
+npm run lint
+npm run typecheck
+npm run build
+npm test
+npm start
+```
 
 ## Local environment
 
-1. Copy `secrets/.env.example` to `secrets/.env.local`.
+1. Copy `server/secrets/.env.example` to `server/secrets/.env.local`.
 2. Fill in only the values needed for your local services. Do not commit `.env.local`.
-3. Run `npm run dev`, `npm run build` or `npm start`. The scripts use `scripts/run-next.mjs` to load `secrets/.env.local` with Node's env-file option when that file exists, then start Next.js. Values already supplied by the shell take precedence.
+3. Run `npm run dev`, `npm run build` or `npm start`. The scripts use `scripts/run-next.mjs` to load `server/secrets/.env.local` with Node's env-file option when that file exists, then start Next.js from `client/`. Values already supplied by the shell take precedence.
 
 The template lists the variables currently read by the project: MongoDB, admin authorization, Cloudinary and SMTP. Keep the template blank; put real credentials only in the ignored local file.
 
 ## Deployment
 
-Production deployments should set secrets in the hosting provider's encrypted environment-variable/secret settings, not commit or upload `secrets/.env.local`. The Next scripts still accept provider-supplied environment variables; the optional local file allows the same scripts to work for developers. On Cloudflare, use the platform's server-side secret bindings and confirm the selected Next.js adapter exposes them to the Node-compatible server runtime.
+Production deployments should set secrets in the hosting provider's encrypted environment-variable settings. Keep `server/secrets/.env.local` local. The Next scripts accept provider-supplied environment variables.
+
+Deploy the repository with `client/`, `server/`, and `shared/` available at build time. Next.js uses the repository root when tracing the backend dependencies for deployment. Run `npm run build` and `npm start` from the repository root. The build output is `client/.next/`.
 

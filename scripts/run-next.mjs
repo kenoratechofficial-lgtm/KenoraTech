@@ -1,15 +1,18 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const secretFile = resolve("secrets/.env.local");
-const nextCli = resolve("node_modules/next/dist/bin/next");
+const projectRoot = fileURLToPath(new URL("../", import.meta.url));
+const secretFile = resolve(projectRoot, "server/secrets/.env.local");
+const nextCli = resolve(projectRoot, "node_modules/next/dist/bin/next");
+const [command, ...options] = process.argv.slice(2);
 const args = [];
 
 if (existsSync(secretFile)) args.push(`--env-file=${secretFile}`);
-args.push(nextCli, ...process.argv.slice(2));
+args.push(nextCli, command, resolve(projectRoot, "client"), ...options);
 
-const nextProcess = spawn(process.execPath, args, { stdio: "inherit", windowsHide: true });
+const nextProcess = spawn(process.execPath, args, { cwd: projectRoot, stdio: "inherit", windowsHide: true });
 
 nextProcess.on("error", (error) => {
   console.error("Could not start Next.js:", error.message);

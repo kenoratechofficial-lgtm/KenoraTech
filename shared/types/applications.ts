@@ -1,0 +1,1 @@
+export type Application = { id: string; jobTitle: string; fullName: string; email: string; phone?: string; location?: string; profileUrl?: string; coverLetter?: string; resumeName?: string; resumeUrl?: string; status: "New" | "Shortlisted" | "Rejected" | "Interview" | "Hired"; createdAt: string };

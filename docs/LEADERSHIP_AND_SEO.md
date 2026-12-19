@@ -60,10 +60,10 @@ Search engines decide when to crawl and index submitted URLs. Submission does no
 
 ## Files changed
 
-- `lib/leadership.ts` — shared profile defaults, normalization, database reads, entity identifiers and Person JSON-LD.
-- `app/leadership/raj-patel/page.tsx` — server-rendered executive profile and page metadata/schema.
-- `components/executive-profile.tsx` — responsive leadership feature, initials portrait, message presentation and reduced-motion-aware Framer Motion.
-- `app/admin/leadership/page.tsx`, `components/admin/LeadershipManager.tsx`, `app/api/admin/leadership/route.ts`, `app/api/leadership-image/[id]/route.ts` — authorized management, validation, persistence and GridFS image delivery.
-- `app/layout.tsx`, `app/page.tsx`, `app/about/page.tsx`, `app/faq/page.tsx`, `lib/content.ts`, `components/sections/faq-section.tsx`, `components/layout/footer.tsx`, `components/admin/Sidebar.tsx`, `tailwind.config.ts` — shared entity graph, homepage/About/FAQ/footer/admin integration and build-time system font fallback.
-- `app/sitemap.ts`, `app/robots.ts` — canonical sitemap and crawler configuration.
+- `server/src/services/leadership.ts` provides profile defaults, normalization, database reads, entity identifiers and Person JSON-LD. The shared profile type is in `shared/types/leadership.ts`.
+- `client/src/app/leadership/raj-patel/page.tsx` renders the executive profile and its metadata.
+- `client/src/components/executive-profile.tsx` provides the responsive leadership UI.
+- `client/src/app/admin/leadership/page.tsx` and `client/src/components/admin/LeadershipManager.tsx` provide the admin page. Backend management and image delivery are in `server/src/routes/api/admin/leadership/route.ts` and `server/src/routes/api/leadership-image/[id]/route.ts`.
+- `client/src/app/layout.tsx`, `client/src/app/page.tsx`, `client/src/app/about/page.tsx`, `client/src/app/faq/page.tsx`, `client/src/lib/content.ts` and the components under `client/src/components/` contain the public integration.
+- `client/src/app/sitemap.ts` and `client/src/app/robots.ts` provide the sitemap and crawler configuration.
 

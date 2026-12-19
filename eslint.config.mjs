@@ -11,9 +11,18 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   {
-    ignores: [".next/**", ".next-build/**", "node_modules/**", "next-env.d.ts"]
+    ignores: ["**/.next/**", "**/.next-build/**", "**/node_modules/**", "**/next-env.d.ts"]
   },
-  ...compat.extends("next/core-web-vitals")
+  ...compat.extends("next/core-web-vitals"),
+  { settings: { next: { rootDir: "./client/" } } },
+  {
+    files: ["server/src/**/*.ts", "shared/**/*.ts"],
+    rules: {
+      "no-restricted-imports": ["error", {
+        patterns: [{ group: ["@/*", "**/client/**"], message: "Keep frontend imports in client/. Use shared/ for common types and helpers." }]
+      }]
+    }
+  }
 ];
 
 export default eslintConfig;

@@ -1,0 +1,52 @@
+export type PortfolioProject = {
+  id: string;
+  tourSlug?: string;
+  title: string;
+  category: string;
+  description: string;
+  intro?: string;
+  result: string;
+  tags: string[];
+  imageUrl?: string;
+  liveUrl?: string;
+  projectType?: "project" | "app" | "website" | "software";
+  status: "draft" | "published";
+  androidUrl?: string;
+  websiteUrl?: string;
+  details?: string;
+  demoEnabled: boolean;
+  demoRequiresApproval: boolean;
+  watermarkEnabled: boolean;
+  sortOrder: number;
+  createdAt: string;
+  creatorIds?: string[];
+  creatorNames?: string[];
+  // Legacy fields retained so projects saved with the original single creator remain readable.
+  creatorId?: string;
+  creatorName?: string;
+};
+
+export type PortfolioProjectInput = {
+  title: string;
+  category: string;
+  description: string;
+  intro?: string;
+  result: string;
+  tags: string[];
+  imageUrl?: string;
+  liveUrl?: string;
+  projectType?: "project" | "app" | "website" | "software";
+  status?: "draft" | "published";
+  androidUrl?: string;
+  websiteUrl?: string;
+  details?: string;
+  demoEnabled?: boolean;
+  demoRequiresApproval?: boolean;
+  demoUrl?: string;
+  watermarkEnabled?: boolean;
+  sortOrder?: number;
+  creatorIds?: string[];
+  creatorNames?: string[];
+  creatorId?: string;
+  creatorName?: string;
+};

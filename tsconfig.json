@@ -11,6 +11,7 @@
     "strict": true,
     "noEmit": true,
     "esModuleInterop": true,
+    "baseUrl": ".",
     "module": "esnext",
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
@@ -24,16 +25,23 @@
     ],
     "paths": {
       "@/*": [
-        "./*"
+        "./client/src/*"
+      ],
+      "@server/*": [
+        "./server/src/*"
+      ],
+      "@shared/*": [
+        "./shared/*"
       ]
     }
   },
   "include": [
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    "next-env.d.ts",
-    ".next-build/types/**/*.ts"
+    "client/src/**/*.ts",
+    "client/src/**/*.tsx",
+    "client/next-env.d.ts",
+    "client/.next/types/**/*.ts",
+    "server/src/**/*.ts",
+    "shared/**/*.ts"
   ],
   "exclude": [
     "node_modules"

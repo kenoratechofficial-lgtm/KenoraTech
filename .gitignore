@@ -10,9 +10,9 @@ coverage/
 # Local environment files and credentials
 .env
 .env.*
-!/secrets/.env.example
-/secrets/.env.local
-/secrets/.env.*.local
+!/server/secrets/.env.example
+/server/secrets/.env.local
+/server/secrets/.env.*.local
 *.pem
 *.key
 

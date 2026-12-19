@@ -1,0 +1,22 @@
+export type LeadershipProfile = {
+  slug: string;
+  name: string;
+  designation: string;
+  profileImageId: string;
+  coverImageId: string;
+  biography: string;
+  message: string;
+  messageStatus: "draft" | "published";
+  signatureImageId: string;
+  philosophy: string;
+  vision: string;
+  responsibilities: string[];
+  technologyExpertise: string[];
+  socialLinks: { linkedin: string; github: string };
+  verifiedSocials: { linkedin: boolean; github: boolean };
+  seoTitle: string;
+  seoDescription: string;
+  isVisible: boolean;
+  status: "draft" | "published";
+  updatedAt?: string;
+};
