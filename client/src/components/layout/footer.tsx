@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Github, Instagram, Linkedin, Mail, MapPin, Phone, Send, X } from "lucide-react";
 import { navItems } from "@/lib/content";
+import kenoraTechLogo from "../../../public/kenora-tech-logo.png";
 
 export function Footer() {
   return (
@@ -10,7 +11,7 @@ export function Footer() {
         <div>
           <Link href="/" className="flex items-center gap-3">
             <Image
-              src="/kenora-tech-logo.png"
+              src={kenoraTechLogo}
               alt="Kenora Tech"
               width={46}
               height={46}

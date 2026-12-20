@@ -8,6 +8,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { navItems } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import kenoraTechLogo from "../../../public/kenora-tech-logo.png";
 
 export function Header() {
   const pathname = usePathname();
@@ -22,7 +23,7 @@ export function Header() {
       <div className="container flex h-[86px] items-center justify-between gap-3">
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Kenora Tech home">
           <Image
-            src="/kenora-tech-logo.png"
+            src={kenoraTechLogo}
             alt="Kenora Tech"
             width={46}
             height={46}
