@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  distDir: "../.next",
   outputFileTracingRoot: resolve(__dirname, ".."),
   experimental: { externalDir: true },
   async redirects() {

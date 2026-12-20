@@ -4,7 +4,7 @@
   "private": true,
   "workspaces": ["client"],
   "engines": {
-    "node": ">=20.19.0"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "node scripts/run-next.mjs dev",
