@@ -24,6 +24,7 @@ export function Header() {
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Kenora Tech home">
           <Image
             src={kenoraTechLogo}
+            unoptimized
             alt="Kenora Tech"
             width={46}
             height={46}

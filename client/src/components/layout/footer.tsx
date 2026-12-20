@@ -12,6 +12,7 @@ export function Footer() {
           <Link href="/" className="flex items-center gap-3">
             <Image
               src={kenoraTechLogo}
+              unoptimized
               alt="Kenora Tech"
               width={46}
               height={46}
