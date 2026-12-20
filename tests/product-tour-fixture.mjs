@@ -19,7 +19,7 @@ async function listenPort() {
 }
 
 export async function productTourFixture(t) {
-  if (!existsSync("client/.next/BUILD_ID")) throw new Error("Run the production build before running the browser suite.");
+  if (!existsSync(".next/BUILD_ID")) throw new Error("Run the production build before running the browser suite.");
   const mongo = await MongoMemoryServer.create({
     binary: { downloadDir: resolve("node_modules/.cache/mongodb-binaries") },
     instance: { ip: "127.0.0.1", storageEngine: "wiredTiger" }

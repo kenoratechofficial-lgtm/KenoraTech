@@ -43,12 +43,12 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               Request Demo Access
             </button>
           ) : null}
-          <div className="flex w-fit max-w-full flex-none flex-wrap items-center gap-x-3 gap-y-2">
-            <button type="button" onClick={() => setLearnMoreOpen(true)} className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/75 transition hover:text-[#37b8ff]" aria-label={`Learn more about ${project.title}`}>
+          <div className="flex w-fit max-w-full flex-none flex-nowrap items-center gap-x-3">
+            <button type="button" onClick={() => setLearnMoreOpen(true)} className="inline-flex h-10 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/75 transition hover:text-[#37b8ff]" aria-label={`Learn more about ${project.title}`}>
               Learn More <ArrowRight className="h-4 w-4" />
             </button>
             {project.tourSlug ? (
-              <Link href={productTourUrl(project.tourSlug)} className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-violet-400/35 bg-violet-500/10 px-3 py-2 text-sm font-semibold text-violet-200 transition hover:border-sky-400/60 hover:text-sky-300">
+              <Link href={productTourUrl(project.tourSlug)} className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg border border-violet-400/35 bg-violet-500/10 px-3 text-sm font-semibold text-violet-200 transition hover:border-sky-400/60 hover:text-sky-300">
                 View Product Tour <ArrowRight aria-hidden className="h-4 w-4" />
               </Link>
             ) : null}

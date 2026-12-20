@@ -131,6 +131,14 @@ test("Product Tour works against the production build and MongoDB", { timeout: 2
 
   await check("existing Portfolio, public menus and admin authorization", async () => {
     await visitor.goto(origin);
+    const headerLogo = visitor.locator('header img[alt="Kenora Tech"]');
+    const logoResult = await headerLogo.evaluate(async image => {
+      image.loading = "eager";
+      await image.decode();
+      return { loaded: image.naturalWidth > 0, path: new URL(image.currentSrc).pathname };
+    });
+    assert.equal(logoResult.loaded, true, "header logo loads successfully");
+    assert.match(logoResult.path, /^\/_next\/static\/media\/kenora-tech-logo\./, "header logo uses its bundled static asset");
     const nav = visitor.getByRole("navigation", { name: "Main navigation" });
     assert.equal(await nav.getByRole("link", { name: "Product Tour", exact: true }).count(), 0);
     await nav.getByRole("link", { name: "Portfolio", exact: true }).click();
@@ -290,7 +298,7 @@ test("Product Tour works against the production build and MongoDB", { timeout: 2
       const tourIsBesideLearnMore = learnMoreBox !== null && tourBox !== null &&
         tourBox.x >= learnMoreBox.x + learnMoreBox.width &&
         Math.abs((tourBox.y + tourBox.height / 2) - (learnMoreBox.y + learnMoreBox.height / 2)) <= 2;
-      assert.equal(tourIsBesideLearnMore, true, `${width}px tour button beside Learn More`);
+      assert.equal(tourIsBesideLearnMore, true, `${width}px tour button beside Learn More: ${JSON.stringify({ learnMoreBox, tourBox })}`);
     }
 
     const toggle = visitor.getByRole("button", { name: "Toggle menu" });
