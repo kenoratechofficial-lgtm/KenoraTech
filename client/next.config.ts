@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
   distDir: "../.next",
   outputFileTracingRoot: resolve(__dirname, ".."),
   experimental: { externalDir: true },
+  async headers() {
+    return [
+      {
+        source: "/app-ads.txt",
+        headers: [{ key: "Content-Type", value: "text/plain" }]
+      }
+    ];
+  },
   async redirects() {
     return [
       { source: "/product-tour", destination: "/portfolio", permanent: true },
