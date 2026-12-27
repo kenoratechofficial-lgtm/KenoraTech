@@ -6,6 +6,7 @@ out/
 dist/
 .vercel/
 coverage/
+/public/
 
 # Local environment files and credentials
 .env

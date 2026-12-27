@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readdir, readFile } from "node:fs/promises";
+import { join, relative } from "node:path";
 import test from "node:test";
 import { ObjectId } from "mongodb";
 import sharp from "sharp";
@@ -7,6 +8,17 @@ import { productTourFixture } from "./product-tour-fixture.mjs";
 
 const adminRoute = "/api/admin/product-tours";
 const tourPath = "/portfolio/tours/kenora-track-test";
+
+test("Production build stages all public assets where Vercel collects them", async () => {
+  const sourceDirectory = "client/public";
+  const entries = await readdir(sourceDirectory, { recursive: true, withFileTypes: true });
+  for (const entry of entries.filter(entry => entry.isFile())) {
+    const source = join(entry.parentPath, entry.name);
+    const asset = relative(sourceDirectory, source);
+    const staged = await readFile(join("public", asset));
+    assert.ok(staged.equals(await readFile(source)), `${asset} must match the original public asset`);
+  }
+});
 
 test("Portfolio Product Tour action stays beside Learn More on desktop and mobile", { timeout: 120_000 }, async t => {
   const { browser, origin, adminToken, image } = await productTourFixture(t);

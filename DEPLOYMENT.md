@@ -1,6 +1,6 @@
 # Deployment Notes
 
-The frontend is in `client/` and backend source is in `server/`. Run the npm commands from the repository root. The Next.js build output is `client/.next/`. Keep `client/`, `server/` and `shared/` available to the build. See [the source layout](docs/PROJECT_STRUCTURE.md) for route adapters, aliases and local environment setup.
+The frontend is in `client/` and backend source is in `server/`. Run the npm commands from the repository root. The Next.js build output is `.next/` at the repository root. See [the source layout](docs/PROJECT_STRUCTURE.md) for route adapters, aliases and local environment setup.
 
 ## MongoDB Atlas
 
@@ -25,17 +25,16 @@ In **Project Settings → Build and Deployment**, use these settings.
 
 | Setting | Value |
 | --- | --- |
-| Root Directory | `client` |
-| Include source files outside of the Root Directory | Enabled |
+| Root Directory | Leave empty (repository root) |
 | Framework Preset | Next.js |
-| Install Command | `npm ci --include=dev --include-workspace-root` |
+| Install Command | `npm ci --include=dev` |
 | Build Command | `npm run build` |
-| Output Directory | `.next`, relative to the `client` root |
+| Output Directory | Framework default (`.next` at the repository root) |
 | Node.js Version | 26.x |
 
-Clear old build and output overrides. The checked-in `client/vercel.json` supplies the framework, install command, build command and output directory. The install uses the root lockfile and includes the root lint tooling. Keep **Skip deployment** disabled if Vercel offers it under Root Directory because changes in `server/` and `shared/` also need to trigger a build. See [Vercel's build settings](https://vercel.com/docs/builds/configure-a-build#root-directory) and [monorepo guide](https://vercel.com/docs/monorepos).
+The root `vercel.json` sets the framework, install command and build command. The install uses the root lockfile and includes the lint and type tools. The build runs Next.js against `client/` and copies `client/public/` into the root `public/` so Vercel can deploy the original images and icons. Keep asset sources in `client/public/`. See [Vercel's build settings](https://vercel.com/docs/builds/configure-a-build#root-directory).
 
-For `NEXT_NO_ROUTES_MANIFEST`, confirm that the deployment uses the `client` project root and the workspace build command. Next.js generates `client/.next/routes-manifest.json` relative to the repository. The artifact collector resolves `.next/routes-manifest.json` relative to the configured project root. An empty Root Directory points collection at the wrong location.
+For `NEXT_NO_ROUTES_MANIFEST`, confirm that the Root Directory is empty and the Output Directory override is off. Next.js writes `.next/routes-manifest.json` at the repository root, where Vercel collects it.
 
 Set these in **Project Settings > Environment Variables**:
 
@@ -44,6 +43,21 @@ Set these in **Project Settings > Environment Variables**:
 - `ADMIN_TOKEN`
 
 Deploy a commit that includes the workspace and Vercel configuration. On the first deployment after changing the root, disable reuse of the existing build cache if the dashboard offers that option. Keep the existing production environment variable values. The portfolio admin is available at `/admin`.
+
+## AdMob app-ads.txt
+
+Keep the shared publisher list in [`client/public/app-ads.txt`](client/public/app-ads.txt). Next.js serves it at `/app-ads.txt`, and `npm run build` copies it to `public/app-ads.txt` for Vercel. Keep each authorized publisher entry once. Use `https://www.kenoratech.com` as the developer website in Google Play for every KenoraTech app that uses this publisher account. [Google AdMob setup](https://support.google.com/admob/answer/9363762)
+
+1. Deploy the updated repository to the existing Vercel production project using the settings above. Cloudflare provides DNS for the domain, and Vercel redirects the apex to `www` while retaining the requested path.
+2. Run both checks below. Each final response should be HTTP `200` with `Content-Type: text/plain` and the exact line `google.com, pub-2937970188945235, DIRECT, f08c47fec0942fa0`.
+
+   ```sh
+   curl -fsSL -D - -A Google-adstxt https://kenoratech.com/app-ads.txt
+   curl -fsSL -D - -A Google-adstxt https://www.kenoratech.com/app-ads.txt
+   ```
+
+3. Verify `/robots.txt` on both hostnames permits `/app-ads.txt`. The current wildcard policy already allows it. If Cloudflare proxying is enabled in the future, preserve these paths through redirects and keep them publicly accessible. If a verified crawler is challenged, check Cloudflare Security Events for the matching rule before making a path-specific exception. [Cloudflare verified bots](https://developers.cloudflare.com/bots/concepts/bot/verified-bots/)
+4. Confirm the Website link in the Arrows: Logic Escape Google Play listing uses the KenoraTech domain. In AdMob, open the game's **App settings**, choose **Verify app**, and select **Check for updates**. Allow up to 24 hours for AdMob to crawl the file. [Google AdMob app verification](https://support.google.com/admob/answer/14538460)
 
 ## Render
 

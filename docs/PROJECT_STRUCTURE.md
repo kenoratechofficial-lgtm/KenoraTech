@@ -18,7 +18,6 @@ client/
   postcss.config.mjs
   tailwind.config.ts
   tsconfig.json
-  vercel.json               Vercel framework and build settings
 server/
   secrets/                  Environment template and ignored local credentials
   src/
@@ -38,6 +37,7 @@ shared/
   traffic-source.ts         Shared traffic attribution
 scripts/                    Development, build and asset scripts
 tests/                      Browser and database integration tests
+vercel.json                 Vercel framework and build settings
 ```
 
 The `@/` alias resolves to `client/src/`, `@server/` resolves to `server/src/`, and `@shared/` resolves to `shared/`. Backend modules use the `server-only` guard. ESLint prevents backend and shared modules from depending on frontend modules.
@@ -48,7 +48,7 @@ Next.js discovers routes in `client/src/app/`. API adapters in `client/src/app/a
 
 Server Components in `client/src/` can call backend services during server rendering. Components with a `"use client"` directive use HTTP requests and shared types. Credentials and database access stay in backend modules.
 
-The repository uses an npm workspace for the Next.js application and one lockfile at the repository root. The root scripts load local credentials and run the application from `client/`. The generated build is stored in `client/.next/`.
+The repository uses an npm workspace for the Next.js application and one lockfile at the repository root. The root scripts load local credentials and run Next.js against `client/`. The generated build is stored in `.next/` at the repository root.
 
 ## Commands
 
@@ -74,5 +74,5 @@ The template lists the variables currently read by the project: MongoDB, admin a
 
 Production deployments should set secrets in the hosting provider's encrypted environment-variable settings. Keep `server/secrets/.env.local` local. The Next scripts accept provider-supplied environment variables.
 
-Vercel uses `client/` as the application root and includes `server/` and `shared/` in the build. It runs the workspace's `npm run build` and collects `.next/` relative to that root. Next.js traces backend dependencies from the repository root. For local development or a Node.js host, run `npm run build` and `npm start` from the repository root. See [deployment settings](../DEPLOYMENT.md#vercel).
+Vercel runs `npm run build` from the repository root and collects `.next/` and the generated `public/` there. `client/public/` contains the source assets, and Next.js traces backend dependencies from the repository root. For a Node.js host, run `npm run build` and `npm start` from the repository root. See [deployment settings](../DEPLOYMENT.md#vercel).
 
