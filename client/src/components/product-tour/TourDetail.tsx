@@ -1,12 +1,14 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BadgeCheck, Check, ChevronRight, Code2, Home } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, Check, ChevronRight, Code2, Github, Home, Linkedin } from "lucide-react";
 import { platformNames, type Tour } from "@shared/product-tour";
 import { cn } from "@/lib/utils";
 import { ScreenshotGallery } from "./ScreenshotGallery";
 
 const panel = "rounded-2xl border border-[#3b4463] bg-gradient-to-br from-[#181d31] to-[#0b1020]";
 
-export function TourDetail({ title, tour, creatorNames = [], preview }: { title: string; tour: Tour; creatorNames?: string[]; preview?: boolean }) {
+type Developer = { name: string; designation: string; linkedinUrl?: string; githubUrl?: string };
+
+export function TourDetail({ title, tour, developers = [], preview }: { title: string; tour: Tour; developers?: Developer[]; preview?: boolean }) {
   return (
     <article className="motion-safe:animate-[tour-enter_.35s_ease-out] pt-7">
       {!preview ? (
@@ -26,17 +28,23 @@ export function TourDetail({ title, tour, creatorNames = [], preview }: { title:
             <h1 className="break-words text-4xl font-black leading-tight tracking-tight lg:text-5xl">{title}</h1>
             <p className="mt-2 max-w-4xl whitespace-pre-line break-words text-lg leading-7 text-[#bfcae6]">{tour.description}</p>
           </div>
-          {!preview && creatorNames.length ? <aside aria-label={`Developed by ${creatorNames.join(", ")}`} className="relative isolate overflow-hidden rounded-2xl border border-violet-400/50 bg-[#080d23] p-4 shadow-[0_0_30px_rgba(103,47,255,.16),inset_0_1px_0_rgba(255,255,255,.08)] md:w-[19rem]">
+          {!preview && developers.length ? <aside aria-label={`Developed by ${developers.map(person => person.name).join(", ")}`} className="relative isolate overflow-hidden rounded-2xl border border-violet-400/50 bg-[#080d23] p-4 shadow-[0_0_30px_rgba(103,47,255,.16),inset_0_1px_0_rgba(255,255,255,.08)] md:w-[19rem]">
             <span aria-hidden className="pointer-events-none absolute -left-12 -top-16 -z-10 h-36 w-36 rounded-full bg-violet-600/20 blur-3xl" />
             <div className="flex items-center justify-center gap-2 border-b border-white/10 pb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#c3c9e4]">
               <Code2 className="h-5 w-5 text-fuchsia-400" aria-hidden />Developed by
             </div>
-            <div className="flex items-center gap-3 pt-4">
-              <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-violet-400/60 bg-[#050817] text-lg font-black tracking-tight text-sky-300 shadow-[0_0_18px_rgba(67,91,255,.35)]">KT</span>
-              <div className="min-w-0">
-                <p className="break-words text-lg font-extrabold leading-tight text-white">{creatorNames.join(", ")}</p>
-                <p className="mt-1 flex items-center gap-1 text-xs font-medium text-[#b7c1df]">KenoraTech Developer <BadgeCheck className="h-4 w-4 shrink-0 fill-violet-500 text-violet-200" aria-label="Verified" /></p>
-              </div>
+            <div className="grid gap-4 pt-4">
+              {developers.map(person => <div key={person.name} className="flex min-w-0 items-center gap-3">
+                <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-violet-400/60 bg-[#050817] text-lg font-black tracking-tight text-sky-300 shadow-[0_0_18px_rgba(67,91,255,.35)]">KT</span>
+                <div className="min-w-0 flex-1">
+                  <p className="break-words text-lg font-extrabold leading-tight text-white">{person.name}</p>
+                  <p className="mt-1 flex items-center gap-1 text-xs font-medium text-[#b7c1df]">{person.designation ? `${person.designation}, ` : "Developer, "}KenoraTech <BadgeCheck className="h-4 w-4 shrink-0 fill-violet-500 text-violet-200" aria-label="Verified" /></p>
+                  {person.linkedinUrl || person.githubUrl ? <div className="mt-2 flex gap-2">
+                    {person.githubUrl ? <a href={person.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on GitHub`} className="grid h-8 w-8 place-items-center rounded-lg border border-white/15 bg-white/[0.04] text-[#dce5ff] transition hover:border-violet-300 hover:text-white"><Github className="h-4 w-4" aria-hidden /></a> : null}
+                    {person.linkedinUrl ? <a href={person.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on LinkedIn`} className="grid h-8 w-8 place-items-center rounded-lg border border-white/15 bg-white/[0.04] text-[#dce5ff] transition hover:border-violet-300 hover:text-white"><Linkedin className="h-4 w-4" aria-hidden /></a> : null}
+                  </div> : null}
+                </div>
+              </div>)}
             </div>
           </aside> : null}
         </div>

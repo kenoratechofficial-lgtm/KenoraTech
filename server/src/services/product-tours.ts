@@ -45,7 +45,18 @@ export const getPublishedTour = cache(async (slug: string) => {
   const tour = project.tour;
   const creatorNames = Array.isArray(project.creatorNames) ? project.creatorNames.filter((name): name is string => typeof name === "string")
     : typeof project.creatorName === "string" ? [project.creatorName] : [];
-  return { title: project.title, creatorNames, tour: { ...tour, description: tour.description || project.description } };
+  const developers = creatorNames.length ? await db.collection("admin_team").find(
+    { title: { $in: creatorNames }, isActive: { $ne: false } },
+    { projection: { title: 1, designation: 1, linkedinUrl: 1, githubUrl: 1 } }
+  ).toArray() : [];
+  return {
+    title: project.title,
+    developers: creatorNames.map(name => {
+      const member = developers.find(item => item.title === name);
+      return { name, designation: typeof member?.designation === "string" ? member.designation : "", linkedinUrl: member?.linkedinUrl, githubUrl: member?.githubUrl };
+    }),
+    tour: { ...tour, description: tour.description || project.description }
+  };
 });
 
 const conflict = () => new TourError("The tour has changed. Reload before editing it again.", 409);
