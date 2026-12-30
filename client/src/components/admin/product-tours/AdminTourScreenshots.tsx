@@ -14,11 +14,22 @@ export function AdminTourScreenshots({ tour, projectId, onChange, onUploading }:
   onUploading: (uploading: boolean) => void;
 }) {
   const [uploadPlatform, setUploadPlatform] = useState<Platform>();
+  const [filterPlatform, setFilterPlatform] = useState<Platform | "all">("all");
   const [progress, setProgress] = useState("");
   const [error, setError] = useState("");
   const dragging = useRef<string | undefined>(undefined);
   const [dropTarget, setDropTarget] = useState("");
   const platform = uploadPlatform && tour.platforms.includes(uploadPlatform) ? uploadPlatform : tour.platforms[0];
+  const visibleScreenshots = tour.screenshots.map((shot, index) => ({ shot, index }))
+    .filter(({ shot }) => filterPlatform === "all" || shot.platform === filterPlatform);
+
+  function moveVisible(from: number, to: number) {
+    const indices = visibleScreenshots.map(item => item.index);
+    const reordered = moveItem(indices, from, to);
+    const screenshots = [...tour.screenshots];
+    indices.forEach((index, position) => { screenshots[index] = tour.screenshots[reordered[position]]; });
+    onChange(screenshots, tour.coverId);
+  }
 
   function changeShot(imageId: string, change: Partial<Screenshot>) {
     onChange(tour.screenshots.map(shot => shot.imageId === imageId ? { ...shot, ...change } : shot), tour.coverId);
@@ -66,6 +77,13 @@ export function AdminTourScreenshots({ tour, projectId, onChange, onUploading }:
     <section className={panel} aria-labelledby="screenshot-editor">
       <h3 id="screenshot-editor" className="text-lg font-bold">Screenshots</h3>
       <p className="mt-2 text-sm text-white/68" id="upload-help">Upload PNG, JPEG or WebP screenshots up to 4 MB each. Drag the handle or use the arrow buttons to change their order.</p>
+      <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter screenshots by platform">
+        <span className="mr-1 text-sm font-semibold text-white/75">Show:</span>
+        <button type="button" aria-pressed={filterPlatform === "all"} onClick={() => setFilterPlatform("all")}
+          className={cn("rounded-lg border px-3 py-2 text-sm font-semibold", filterPlatform === "all" ? "border-violet-400 bg-violet-500/20 text-white" : "border-white/15 text-white/70 hover:bg-white/5")}>All platforms</button>
+        {tour.platforms.map(value => <button key={value} type="button" aria-pressed={filterPlatform === value} onClick={() => setFilterPlatform(value)}
+          className={cn("rounded-lg border px-3 py-2 text-sm font-semibold", filterPlatform === value ? "border-violet-400 bg-violet-500/20 text-white" : "border-white/15 text-white/70 hover:bg-white/5")}>{platformNames[value]}</button>)}
+      </div>
       <div className="mt-4 grid gap-3 md:grid-cols-[minmax(9rem,auto)_1fr]">
         <div className={field}>
           <label htmlFor="tour-upload-platform">Upload platform</label>
@@ -88,7 +106,7 @@ export function AdminTourScreenshots({ tour, projectId, onChange, onUploading }:
       {error && <p className="mt-2 whitespace-pre-line break-words text-sm text-red-200" role="alert">{error}</p>}
       {tour.screenshots.length ? (
         <ol className="mt-4 grid gap-4">
-          {tour.screenshots.map((shot, index) => (
+          {visibleScreenshots.map(({ shot, index }, visibleIndex) => (
             <li key={shot.imageId} onDragOver={event => {
               if (!dragging.current) return;
               event.preventDefault();
@@ -96,8 +114,8 @@ export function AdminTourScreenshots({ tour, projectId, onChange, onUploading }:
               setDropTarget(shot.imageId);
             }} onDrop={event => {
               event.preventDefault();
-              const from = tour.screenshots.findIndex(item => item.imageId === dragging.current);
-              onChange(moveItem(tour.screenshots, from, index), tour.coverId);
+              const from = visibleScreenshots.findIndex(item => item.shot.imageId === dragging.current);
+              moveVisible(from, visibleIndex);
               dragging.current = undefined;
               setDropTarget("");
             }} className={cn("grid gap-4 rounded-2xl border border-white/10 bg-[#080d1a] p-3 sm:grid-cols-[132px_minmax(0,1fr)]",
@@ -121,12 +139,12 @@ export function AdminTourScreenshots({ tour, projectId, onChange, onUploading }:
                     className="cursor-grab rounded p-1 text-white/65 active:cursor-grabbing">
                     <GripVertical aria-hidden className="h-5 w-5" />
                   </span>
-                  <button type="button" className={button + " px-2"} disabled={index === 0}
-                    onClick={() => onChange(moveItem(tour.screenshots, index, index - 1), tour.coverId)} aria-label={`Move screenshot ${index + 1} up`}>
+                  <button type="button" className={button + " px-2"} disabled={visibleIndex === 0}
+                    onClick={() => moveVisible(visibleIndex, visibleIndex - 1)} aria-label={`Move screenshot ${visibleIndex + 1} up`}>
                     <ArrowUp aria-hidden className="h-4 w-4" />
                   </button>
-                  <button type="button" className={button + " px-2"} disabled={index === tour.screenshots.length - 1}
-                    onClick={() => onChange(moveItem(tour.screenshots, index, index + 1), tour.coverId)} aria-label={`Move screenshot ${index + 1} down`}>
+                  <button type="button" className={button + " px-2"} disabled={visibleIndex === visibleScreenshots.length - 1}
+                    onClick={() => moveVisible(visibleIndex, visibleIndex + 1)} aria-label={`Move screenshot ${visibleIndex + 1} down`}>
                     <ArrowDown aria-hidden className="h-4 w-4" />
                   </button>
                 </div>
@@ -157,6 +175,7 @@ export function AdminTourScreenshots({ tour, projectId, onChange, onUploading }:
               </div>
             </li>
           ))}
+          {!visibleScreenshots.length ? <li className="rounded-xl border border-white/10 bg-[#080d1a] px-4 py-6 text-center text-sm text-white/60">No screenshots for {platformNames[filterPlatform as Platform]}.</li> : null}
         </ol>
       ) : null}
     </section>

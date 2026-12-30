@@ -26,5 +26,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProductTourDetail({ params }: Props) {
   const product = await getPublishedTour((await params).slug);
   if (!product) notFound();
-  return <TourDetail title={product.title} tour={product.tour} />;
+  return <TourDetail title={product.title} tour={product.tour} creatorNames={product.creatorNames} />;
 }

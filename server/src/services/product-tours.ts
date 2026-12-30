@@ -39,11 +39,13 @@ export const getPublishedTour = cache(async (slug: string) => {
   if (!/^[a-z0-9-]{1,110}$/.test(slug)) return null;
   const db = await getMongoDb();
   const project = await db.collection<PortfolioTourFields>("portfolioProjects").findOne({ ...publishedTour, "tour.slug": slug }, {
-    projection: { title: 1, description: 1, tour: 1 }
+    projection: { title: 1, description: 1, creatorNames: 1, creatorName: 1, tour: 1 }
   });
   if (!project?.tour) return null;
   const tour = project.tour;
-  return { title: project.title, tour: { ...tour, description: tour.description || project.description } };
+  const creatorNames = Array.isArray(project.creatorNames) ? project.creatorNames.filter((name): name is string => typeof name === "string")
+    : typeof project.creatorName === "string" ? [project.creatorName] : [];
+  return { title: project.title, creatorNames, tour: { ...tour, description: tour.description || project.description } };
 });
 
 const conflict = () => new TourError("The tour has changed. Reload before editing it again.", 409);

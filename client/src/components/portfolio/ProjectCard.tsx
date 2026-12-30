@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, X, Users } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { PortfolioProject } from "@shared/types/portfolio";
 import { productTourUrl } from "@shared/product-tour";
@@ -12,7 +12,6 @@ interface ProjectCardProps { project: PortfolioProject; index: number; }
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const [open, setOpen] = useState(false);
-  const [learnMoreOpen, setLearnMoreOpen] = useState(false);
   const [status, setStatus] = useState("");
   useEffect(() => { if (!open) return; const close = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false); document.addEventListener("keydown", close); return () => document.removeEventListener("keydown", close); }, [open]);
 
@@ -44,9 +43,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             </button>
           ) : null}
           <div className="flex w-fit max-w-full flex-none flex-nowrap items-center gap-x-3">
-            <button type="button" onClick={() => setLearnMoreOpen(true)} className="inline-flex h-10 items-center gap-2 whitespace-nowrap text-sm font-semibold text-white/75 transition hover:text-[#37b8ff]" aria-label={`Learn more about ${project.title}`}>
-              Learn More <ArrowRight className="h-4 w-4" />
-            </button>
             {project.tourSlug ? (
               <Link href={productTourUrl(project.tourSlug)} className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg border border-violet-400/35 bg-violet-500/10 px-3 text-sm font-semibold text-violet-200 transition hover:border-sky-400/60 hover:text-sky-300">
                 View Product Tour <ArrowRight aria-hidden className="h-4 w-4" />
@@ -56,7 +52,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
       </div>
     </motion.article>
-    {learnMoreOpen ? <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby={`learn-title-${project.id}`} onMouseDown={() => setLearnMoreOpen(false)}><section onMouseDown={(event) => event.stopPropagation()} className="my-auto w-full max-w-xl rounded-3xl border border-white/10 bg-[#0D1323] p-6 text-white shadow-2xl"><div className="flex items-start justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8ccfff]">{project.projectType === "project" ? "Project overview" : `${project.projectType} details`}</p><h2 id={`learn-title-${project.id}`} className="mt-2 text-2xl font-black">{project.title}</h2></div><button type="button" onClick={() => setLearnMoreOpen(false)} aria-label="Close project details" className="rounded-lg p-1 text-white/70 hover:text-white"><X /></button></div><p className="mt-5 leading-7 text-white/75">{project.details || project.intro || project.description}</p><div className="mt-6"><h3 className="flex items-center gap-2 text-sm font-bold text-white"><Users className="h-4 w-4 text-[#8ccfff]" />Developers</h3>{project.creatorNames?.length ? <ul className="mt-3 flex flex-wrap gap-2">{project.creatorNames.map((name, index) => <li key={`${name}-${index}`} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm text-white/80">{name}</li>)}</ul> : <p className="mt-2 text-sm text-white/50">Developer details are not available yet.</p>}</div><button type="button" onClick={() => setLearnMoreOpen(false)} className="mt-7 h-10 rounded-xl border border-white/10 px-4 text-sm font-semibold text-white/75 transition hover:bg-white/[0.05] hover:text-white">Close</button></section></div> : null}
     {open ? <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto overscroll-contain bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby={`demo-title-${project.id}`} onMouseDown={() => setOpen(false)}>
       <form onMouseDown={(event) => event.stopPropagation()} onSubmit={async (event) => { event.preventDefault(); const data = new FormData(event.currentTarget); const response = await fetch("/api/demo-requests", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(data)) }); const body = await response.json().catch(() => null); setStatus(response.ok ? "Your demo access request has been submitted. Our team will review it." : body?.error || "Unable to submit request."); if (response.ok) event.currentTarget.reset(); }} className="my-auto w-full max-w-lg rounded-3xl border border-white/10 bg-[#0D1323] p-5 shadow-2xl sm:p-6">
         <div className="flex items-start justify-between gap-4"><div><h2 id={`demo-title-${project.id}`} className="text-xl font-black">Request Demo Access</h2><p className="mt-1 text-sm text-white/60">{project.title}</p></div><button type="button" onClick={() => setOpen(false)} aria-label="Close request form" className="rounded-lg p-1 text-white/70 hover:text-white"><X /></button></div>

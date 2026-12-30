@@ -84,8 +84,7 @@ export function ScreenshotGallery({ platforms, screenshots, coverId, preview }: 
             <figure className="mx-auto w-full max-w-[1060px]">
               <button ref={opener} type="button" aria-label="Open fullscreen screenshot"
                 onClick={() => { setZoom(1); setFullscreen(true); dialog.current?.showModal(); }}
-                className={cn("relative block w-full overflow-hidden rounded-xl border border-[#71739a] bg-[#0b1020] transition hover:border-violet-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300",
-                  platform === "android" ? "h-[clamp(280px,64vh,540px)]" : "aspect-video")}>
+                className="relative block h-[clamp(280px,70vh,720px)] w-full overflow-hidden rounded-xl border border-[#71739a] bg-[#0b1020] transition hover:border-violet-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300">
                 <TourImage key={shot.imageId} id={shot.imageId} alt={shot.alt} preview={preview} eager />
                 <span className="absolute right-3 top-3 flex min-h-10 items-center gap-2 rounded-lg border border-white/20 bg-[#080d1d]/90 px-3 text-sm font-semibold shadow-md">
                   <Maximize2 className="h-4 w-4" aria-hidden />

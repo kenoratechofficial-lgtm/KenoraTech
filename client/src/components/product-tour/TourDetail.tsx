@@ -6,7 +6,7 @@ import { ScreenshotGallery } from "./ScreenshotGallery";
 
 const panel = "rounded-2xl border border-[#3b4463] bg-gradient-to-br from-[#181d31] to-[#0b1020]";
 
-export function TourDetail({ title, tour, preview }: { title: string; tour: Tour; preview?: boolean }) {
+export function TourDetail({ title, tour, creatorNames = [], preview }: { title: string; tour: Tour; creatorNames?: string[]; preview?: boolean }) {
   return (
     <article className="motion-safe:animate-[tour-enter_.35s_ease-out] pt-7">
       {!preview ? (
@@ -23,6 +23,7 @@ export function TourDetail({ title, tour, preview }: { title: string; tour: Tour
       <header className="mb-6">
         <h1 className="break-words text-4xl font-black leading-tight tracking-tight lg:text-5xl">{title}</h1>
         <p className="mt-2 max-w-4xl whitespace-pre-line break-words text-lg leading-7 text-[#bfcae6]">{tour.description}</p>
+        {!preview && creatorNames.length ? <p className="mt-3 text-sm text-[#c5cfe9]">Developed by <span className="font-semibold text-white">{creatorNames.join(", ")}</span></p> : null}
         {tour.platforms.length === 1 ? (
           <ul aria-label="Supported platforms" className="mt-4 flex flex-wrap gap-2">
             {tour.platforms.map(platform => <li key={platform} className="rounded-full bg-[#403675] px-3 py-1 text-xs font-semibold text-violet-50">{platformNames[platform]}</li>)}
