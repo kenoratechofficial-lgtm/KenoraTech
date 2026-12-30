@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, ArrowRight, BadgeCheck, Check, ChevronRight, Code2, Github, Home, Linkedin } from "lucide-react";
 import { platformNames, type Tour } from "@shared/product-tour";
 import { cn } from "@/lib/utils";
@@ -35,10 +36,12 @@ export function TourDetail({ title, tour, developers = [], preview }: { title: s
             </div>
             <div className="grid gap-4 pt-4">
               {developers.map(person => <div key={person.name} className="flex min-w-0 items-center gap-3">
-                <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-violet-400/60 bg-[#050817] text-lg font-black tracking-tight text-sky-300 shadow-[0_0_18px_rgba(67,91,255,.35)]">KT</span>
+                <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full border border-violet-400/60 bg-[#050817] shadow-[0_0_18px_rgba(67,91,255,.35)]">
+                  <Image src="/kenora-tech-logo.png" alt="KenoraTech logo" width={56} height={56} className="h-full w-full object-contain p-2" />
+                </span>
                 <div className="min-w-0 flex-1">
                   <p className="break-words text-lg font-extrabold leading-tight text-white">{person.name}</p>
-                  <p className="mt-1 flex items-center gap-1 text-xs font-medium text-[#b7c1df]">{person.designation ? `${person.designation}, ` : "Developer, "}KenoraTech <BadgeCheck className="h-4 w-4 shrink-0 fill-violet-500 text-violet-200" aria-label="Verified" /></p>
+                  <p className="mt-1 flex items-center gap-1 text-xs font-medium text-[#b7c1df]">{person.designation || "Developer"} <BadgeCheck className="h-4 w-4 shrink-0 fill-violet-500 text-violet-200" aria-label="Verified" /></p>
                   {person.linkedinUrl || person.githubUrl ? <div className="mt-2 flex gap-2">
                     {person.githubUrl ? <a href={person.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on GitHub`} className="grid h-8 w-8 place-items-center rounded-lg border border-white/15 bg-white/[0.04] text-[#dce5ff] transition hover:border-violet-300 hover:text-white"><Github className="h-4 w-4" aria-hidden /></a> : null}
                     {person.linkedinUrl ? <a href={person.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on LinkedIn`} className="grid h-8 w-8 place-items-center rounded-lg border border-white/15 bg-white/[0.04] text-[#dce5ff] transition hover:border-violet-300 hover:text-white"><Linkedin className="h-4 w-4" aria-hidden /></a> : null}
