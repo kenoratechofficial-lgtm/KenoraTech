@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, ChevronRight, Home } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronRight, Home, Users } from "lucide-react";
 import { platformNames, type Tour } from "@shared/product-tour";
 import { cn } from "@/lib/utils";
 import { ScreenshotGallery } from "./ScreenshotGallery";
@@ -21,9 +21,16 @@ export function TourDetail({ title, tour, creatorNames = [], preview }: { title:
         </nav>
       ) : null}
       <header className="mb-6">
-        <h1 className="break-words text-4xl font-black leading-tight tracking-tight lg:text-5xl">{title}</h1>
-        <p className="mt-2 max-w-4xl whitespace-pre-line break-words text-lg leading-7 text-[#bfcae6]">{tour.description}</p>
-        {!preview && creatorNames.length ? <p className="mt-3 text-sm text-[#c5cfe9]">Developed by <span className="font-semibold text-white">{creatorNames.join(", ")}</span></p> : null}
+        <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(15rem,auto)] md:items-start">
+          <div className="min-w-0">
+            <h1 className="break-words text-4xl font-black leading-tight tracking-tight lg:text-5xl">{title}</h1>
+            <p className="mt-2 max-w-4xl whitespace-pre-line break-words text-lg leading-7 text-[#bfcae6]">{tour.description}</p>
+          </div>
+          {!preview && creatorNames.length ? <aside aria-label={`Developed by ${creatorNames.join(", ")}`} className="rounded-2xl border border-violet-300/30 bg-gradient-to-br from-violet-500/20 via-[#171c35] to-sky-500/10 p-4 shadow-[0_12px_36px_rgba(93,62,190,.2)] md:min-w-[15rem] md:max-w-sm md:text-right">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-violet-200 md:justify-end"><Users className="h-4 w-4" aria-hidden />Developed by</p>
+            <p className="mt-2 break-words text-xl font-extrabold leading-snug text-white sm:text-2xl">{creatorNames.join(", ")}</p>
+          </aside> : null}
+        </div>
         {tour.platforms.length === 1 ? (
           <ul aria-label="Supported platforms" className="mt-4 flex flex-wrap gap-2">
             {tour.platforms.map(platform => <li key={platform} className="rounded-full bg-[#403675] px-3 py-1 text-xs font-semibold text-violet-50">{platformNames[platform]}</li>)}
