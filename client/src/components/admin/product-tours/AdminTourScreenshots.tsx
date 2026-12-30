@@ -121,7 +121,7 @@ export function AdminTourScreenshots({ tour, projectId, onChange, onUploading }:
             }} className={cn("grid gap-4 rounded-2xl border border-white/10 bg-[#080d1a] p-3 sm:grid-cols-[132px_minmax(0,1fr)]",
               dropTarget === shot.imageId && "border-violet-400")}>
               <div className="grid content-start gap-2">
-                <div className="relative aspect-video overflow-hidden rounded-lg bg-[#050816]">
+                <div className="relative aspect-video overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(ellipse_at_center,rgba(65,77,125,.28),transparent),#090e1c] p-1.5 shadow-inner">
                   <TourImage id={shot.imageId} size="thumbnail" alt={shot.alt || `Screenshot ${index + 1}`} preview />
                 </div>
                 <label className="flex items-center gap-2 py-1 text-sm">

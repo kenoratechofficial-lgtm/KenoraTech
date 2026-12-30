@@ -84,7 +84,7 @@ export function ScreenshotGallery({ platforms, screenshots, coverId, preview }: 
             <figure className="mx-auto w-full max-w-[1060px]">
               <button ref={opener} type="button" aria-label="Open fullscreen screenshot"
                 onClick={() => { setZoom(1); setFullscreen(true); dialog.current?.showModal(); }}
-                className="relative block h-[clamp(280px,70vh,720px)] w-full overflow-hidden rounded-xl border border-[#71739a] bg-[#0b1020] transition hover:border-violet-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300">
+                className="relative block h-[clamp(280px,70vh,720px)] w-full overflow-hidden rounded-2xl border border-white/15 bg-[radial-gradient(ellipse_at_50%_45%,rgba(65,77,125,.32),transparent_68%),linear-gradient(145deg,#11182d,#070b16)] p-3 shadow-[0_18px_60px_rgba(0,0,0,.38),inset_0_1px_0_rgba(255,255,255,.08)] transition hover:border-violet-400/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 sm:p-5">
                 <TourImage key={shot.imageId} id={shot.imageId} alt={shot.alt} preview={preview} eager />
                 <span className="absolute right-3 top-3 flex min-h-10 items-center gap-2 rounded-lg border border-white/20 bg-[#080d1d]/90 px-3 text-sm font-semibold shadow-md">
                   <Maximize2 className="h-4 w-4" aria-hidden />
@@ -107,7 +107,7 @@ export function ScreenshotGallery({ platforms, screenshots, coverId, preview }: 
                   <button key={item.imageId} type="button" aria-pressed={index === i} ref={index === i ? selectedThumb : undefined}
                     aria-label={`Screenshot ${i + 1}${item.title ? " · " + item.title : ""}`}
                     onClick={() => show(item.imageId)}
-                    className={cn("relative h-14 w-24 shrink-0 overflow-hidden rounded-md border-2 bg-[#0d1323] transition first:ml-auto last:mr-auto sm:h-16 sm:w-28",
+                    className={cn("relative h-14 w-24 shrink-0 overflow-hidden rounded-lg border-2 bg-[radial-gradient(ellipse_at_center,rgba(65,77,125,.28),transparent),#090e1c] p-1 shadow-md transition first:ml-auto last:mr-auto sm:h-16 sm:w-28",
                       index === i ? "border-violet-400 shadow-[0_0_12px_#8054ff66]" : "border-[#39425f] hover:border-violet-400")}>
                     <TourImage id={item.imageId} size="thumbnail" alt="" preview={preview} />
                   </button>
